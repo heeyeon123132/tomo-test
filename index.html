@@ -263,7 +263,43 @@ transition: all 0.5s ease;}
         let group = ""; let type = ""; let desc = "";
         let bodyBg = ""; let cardBorder = ""; let tagBg = ""; let titleColor = ""; let boxBg = "";
 
-        if (!isFast && !isDirect) {
+
+            if (!isFast && !isDirect && isNormal) {
+            group = "신중파";
+            tagBg = "#1dd1a1"; titleColor = "#006266"; boxBg = "#e6f9f5"; bodyBg = "#10ac84"; cardBorder = "#1dd1a1";
+            if (!isDirect && isExpressive && isNormal) { type = "근면성실형"; desc = "매사에 성실하고 진지한 타입.<br>얌전한 편이지만 할 말은 한다. <br>좀처럼 규칙을 깨는 일이 없는 모범생."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 주도'>주도파-칠전팔기형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+            else if (!isDirect && !isExpressive && isNormal) { type = "심사숙고형"; desc = "감정을 거의 드러내지 않는 타입.<br>매사를 차분하고 깊게 생각하는 장점이<br> 있지만 답답한 점이 옥에 티."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 주도'>주도파-유아독존형</span>" + 
+           "    <span class='match-item 신중'>신중파-평화주의형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+            else if (!isDirect && isExpressive && !isNormal) { type = "평화주의형"; desc = "참을성이 강한 타입.<br>자신보다 타인을 먼저 생각하며 싸움은 피한다.<br>하지만 가끔은 너무 참다가 폭발해 버리기도..."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" +  
+           "    <span class='match-item 신중'>신중파-과묵침착형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+            else { type = "과묵침착형"; desc = "극도로 조심스러운 타입.<br>생각하는 것을 좀처럼 얼굴에 드러내지 않으며<br>입 밖으로 내는 일도 거의 없지만 주관은 뚜렷하다."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 신중'>신중파-심사숙고형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+        }
+
+
+        else if (!isFast && !isDirect) {
             group = "안정파"; 
 tagBg = "#ffbe1a"; 
 titleColor = "#d35400"; 
@@ -271,7 +307,7 @@ boxBg = "#fff5e6";
 bodyBg = "#ffeaa7"; 
 cardBorder = "#ffbe1a"; 
 
-if (!isExpressive && !isOptimistic) { 
+         if (!isExpressive && !isOptimistic) { 
     type = "유유자적형"; 
     desc = "느긋하고 구김살이 없이 자유로운 타입.<br>서두르는 법이 없이 자신의 페이스대로 움직인다.<br>하지만 의외로 걱정이 많은 구석도..." + 
            "<div class='match-container'>" + 
@@ -368,40 +404,7 @@ if (!isExpressive && !isOptimistic) {
            "  </div>" + 
            "</div>"; }
         } 
-        else {
-            group = "신중파";
-            tagBg = "#1dd1a1"; titleColor = "#006266"; boxBg = "#e6f9f5"; bodyBg = "#10ac84"; cardBorder = "#1dd1a1";
-            if (!isDirect && isExpressive && isNormal) { type = "근면성실형"; desc = "매사에 성실하고 진지한 타입.<br>얌전한 편이지만 할 말은 한다. <br>좀처럼 규칙을 깨는 일이 없는 모범생."+ 
-           "<div class='match-container'>" + 
-           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
-           "  <div class='match-list'>" + 
-           "    <span class='match-item 주도'>주도파-칠전팔기형</span>" + 
-           "  </div>" + 
-           "</div>"; }
-            else if (!isDirect && !isExpressive && isNormal) { type = "심사숙고형"; desc = "감정을 거의 드러내지 않는 타입.<br>매사를 차분하고 깊게 생각하는 장점이<br> 있지만답답한 점이 옥에 티."+ 
-           "<div class='match-container'>" + 
-           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
-           "  <div class='match-list'>" + 
-           "    <span class='match-item 주도'>주도파-유아독존형</span>" + 
-           "    <span class='match-item 신중'>신중파-평화주의형</span>" + 
-           "  </div>" + 
-           "</div>"; }
-            else if (!isDirect && isExpressive && !isNormal) { type = "평화주의형"; desc = "참을성이 강한 타입.<br>자신보다 타인을 먼저 생각하며 싸움은 피한다.<br>하지만 가끔은 너무 참다가 폭발해 버리기도..."+ 
-           "<div class='match-container'>" + 
-           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
-           "  <div class='match-list'>" +  
-           "    <span class='match-item 신중'>신중파-과묵침착형</span>" + 
-           "  </div>" + 
-           "</div>"; }
-            else { type = "과묵침착형"; desc = "극도로 조심스러운 타입.<br>생각하는 것을 좀처럼 얼굴에 드러내지 않으며<br>입 밖으로 내는 일도 거의 없지만 주관은 뚜렷하다."+ 
-           "<div class='match-container'>" + 
-           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
-           "  <div class='match-list'>" + 
-           "    <span class='match-item 신중'>신중파-심사숙고형</span>" + 
-           "  </div>" + 
-           "</div>"; }
-        }
-
+        
         document.body.style.backgroundColor = bodyBg;
         document.getElementById('main-card').style.borderColor = cardBorder;
         
