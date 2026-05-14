@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&display=swap" rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>친구모아 아파트 성격 테스트</title>
+    <style>
+        .gamja-flower-regular {
+  font-family: "Gamja Flower", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+        /* 기본 배경화면 코디네이션 */
+        body { font-family:'Gamja Flower', 'Malgun Gothic', sans-serif; background-color: #fbc531; color: #333; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 90vh; margin: 0; transition: background 0.5s ease; }
+        .container {max-width: 700px; 
+width: 100%; 
+background: white;  
+border-radius: 30px; 
+box-shadow: 0 8px 25px rgba(0,0,0,0.1); 
+border: 5px solid #ffbe1a; /* 스크린샷과 동일한 연한 주황색 테두리 1개만 적용 */
+box-sizing: border-box; 
+transition: all 0.5s ease;}
+        /* 볼륨 컨트롤러 레이아웃 */
+        .audio-controller { position: absolute; top: 15px; right: 20px; display: flex; align-items: center; gap: 8px; background: #ffffa6; padding: 6px 12px; border-radius: 20px; border: 1px solid #ffa801; font-size: 12px; font-weight: bold; color: #d35400; }
+        .audio-controller input[type="range"] { width: 60px; accent-color: #e67e22; cursor: pointer; height: 5px; margin: 0; }
+
+
+        /* 세련된 버튼 스타일링 */
+        .btn { width: 100%; padding: 15px; background: #e67e22; color: white; border: none; border-radius: 20px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.2s; margin-top: 15px; box-shadow: 0 4px 0 #b35d10; }
+        .btn:hover { background: #d35400; transform: translateY(-2px); }
+        .btn:active { transform: translateY(2px); box-shadow: none; }
+
+        /* [화면 1] 타이틀 씬 */
+        #screen-start { text-align: center; }
+        
+        /* 로고 이미지 전용 크기 조절 레이아웃 */
+        .title-img { 
+            width: 100%;             
+            max-width: 280px;        /* 로고가 과하게 커지지 않도록 최대 가로폭 제한 */
+            height: auto;            /* 이미지 가로세로 비율 유지 */
+            display: block;          
+            margin: 10px auto 25px auto; /* 가로 가운데 정렬 및 아래쪽 여백 생성 */
+            border-radius: 8px;     
+        }
+.quiz-submit-btn {
+    max-width: 500px;  /* 버튼의 최대 가로 길이를 200px로 제한 */
+    margin: 30px auto 0 auto; /* 상단 여백을 주고, 좌우를 auto로 설정해 가운데 정렬 */
+    display: block;    /* 가운데 정렬이 작동하도록 블록 요소로 변경 */
+}
+        h1 { color: #d35400; font-size: 26px; margin: 0 0 10px 0; font-weight: 900; }
+        .subtitle { color: #7f8c8d; font-size: 14px; margin-bottom: 35px; }
+
+        /* [화면 2] 성격 슬라이더 선택창 */
+        #screen-quiz { display: none; }
+        .slider-group { margin-bottom: 22px; background: #fffdf5; padding: 18px; border-radius: 12px; border: 1px solid #ffeaa7; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .slider-label { font-weight: bold; display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 20px; color: #2c3e50; }
+        .range-container { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #7f8c8d; font-weight: bold; }
+        input[type="range"] { flex-grow: 1; margin: 0 12px; accent-color: #fbc531; cursor: pointer; height: 8px; border-radius: 5px; }
+        .live-badge { background: #fffae6; padding: 2px 8px; border-radius: 20px; border: 1px solid #ffd32a; font-size: 12px; color: #d35400; }
+
+        /* [화면 3] 동적 결과 창 연출 */
+        #screen-result { display: none; text-align: center; animation: fadeIn 0.6s ease-in-out; }
+        #result-box { padding: 30px; border-radius: 15px; border: 3px dashed #7f8c8d; margin-bottom: 25px; background: #fffde7; transition: all 0.5s ease; }
+        .result-title { font-size: 28px; font-weight: bold; margin-bottom: 12px; transition: color 0.5s ease; }
+        .group-tag { display: inline-block; padding: 6px 16px; color: white; font-size: 14px; border-radius: 30px; margin-bottom: 20px; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: background-color 0.5s ease; }
+        .desc { font-size: 16px; line-height: 1.7; color: #333; font-weight: 500; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* 잘 맞는 유형 전체 박스 */
+.match-container {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px dashed rgba(0, 0, 0, 0.1); /* 점선 구분선 */
+    text-align: left;
+}
+
+/* '가장 잘 맞는 유형' 타이틀 */
+.match-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #e67e22;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 추천 유형들이 나열되는 가로 정렬 상자 */
+.match-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* 각 유형별 동글동글한 배지 디자인 */
+.match-item {
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: inline-block;
+}
+
+/* 성격 대분류 색상과 연동할 전용 배지 테두리 색상들 */
+.match-item.안정 { border: 2px solid #ffbe1a; color: #d35400; }
+.match-item.감정 { border: 2px solid #ff5e57; color: #c23616; }
+.match-item.주도 { border: 2px solid #54a0ff; color: #2f3542; }
+.match-item.신중 { border: 2px solid #1dd1a1; color: #006266; }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" src="./mii.mp3" loop></audio>
+    <audio id="sfx" src="./effect.mp3"></audio>
+
+<div class="container" id="main-card">
+    
+    <!-- 우측 상단 볼륨 조절러 -->
+    <div class="audio-controller">
+        <span>🎵 BGM 볼륨</span>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5" oninput="changeVolume()">
+    </div>
+
+    
+    <!-- [화면 1] 로고 반영 시작화면 -->
+    <div id="screen-start">
+        <!-- 지정해주신 mv_logo.png 이미지가 들어가는 위치입니다 -->
+        <img class="title-img" src="mv_logo.png" alt="친구모아 아파트 로고" onerror="this.style.display='none'; document.getElementById('img-alt').style.display='flex';">
+        <div class="title-img" id="img-alt" style="display:none; height:120px; background:#ffeaa7; align-items:center; justify-content:center; color:#d35400; font-weight:bold; border-radius:12px;">🏠 mv_logo.png 이미지를 찾을 수 없습니다</div>
+        
+        <h1>친구모아 아파트 성격 진단</h1>
+        <div class="subtitle">나의 Mii 캐릭터 유형 성격은···?</div>
+        <button class="btn" onclick="startQuiz()">진단 시작하기</button>
+    </div>
+
+    <!-- [화면 2] 성격 선택 슬라이더 화면 -->
+    <div id="screen-quiz">
+        <h2 style="font-size: 22px; color: #d35400; margin-top: 0; margin-bottom: 25px; text-align: center;">나의 성격은···</h2>
+        
+        <div class="slider-group">
+            <div class="slider-label"><span>행동</span> <span class="live-badge" id="v1-val">보통 (4)</span></div>
+            <div class="range-container"><span>느릿느릿함</span><input type="range" id="q1" min="1" max="8" value="4" oninput="showLiveValue(1)"><span>빠릿빠릿함</span></div>
+        </div>
+
+        <div class="slider-group">
+            <div class="slider-label"><span>말투</span> <span class="live-badge" id="v2-val">보통 (4)</span></div>
+            <div class="range-container"><span>부드러움</span><input type="range" id="q2" min="1" max="8" value="4" oninput="showLiveValue(2)"><span>직설적임</span></div>
+        </div>
+
+        <div class="slider-group">
+            <div class="slider-label"><span>표정</span> <span class="live-badge" id="v3-val">보통 (4)</span></div>
+            <div class="range-container"><span>굳어있음</span><input type="range" id="q3" min="1" max="8" value="4" oninput="showLiveValue(3)"><span>풍부함</span></div>
+        </div>
+
+        <div class="slider-group">
+            <div class="slider-label"><span>사고방식</span> <span class="live-badge" id="v4-val">보통 (4)</span></div>
+            <div class="range-container"><span>신중함</span><input type="range" id="q4" min="1" max="8" value="4" oninput="showLiveValue(4)"><span>낙천적임</span></div>
+        </div>
+
+        <div class="slider-group">
+            <div class="slider-label"><span>한마디로...</span> <span class="live-badge" id="v5-val">보통 (4)</span></div>
+            <div class="range-container"><span>특이함</span><input type="range" id="q5" min="1" max="8" value="4" oninput="showLiveValue(5)"><span>상식적임</span></div>
+        </div>
+
+        <button class="btn quiz-submit-btn" style="background: #2ecc71; box-shadow: 0 4px 0 #27ae60;" onclick="showResult()">결정완료!</button>
+    </div>
+
+    <!-- [화면 3] 비주얼 반응형 결과 화면 -->
+    <div id="screen-result">
+        <div id="result-box">
+            <div class="group-tag" id="res-group">계산 그룹</div>
+            <div class="result-title" id="res-type">유형 결과</div>
+            <div class="desc" id="res-desc">설명 내용</div>
+        </div>
+        <button class="btn" style="background:#7f8c8d; box-shadow: 0 4px 0 #95a5a6;" onclick="restartQuiz()">다시 테스트하기</button>
+    </div>
+
+</div>
+
+<script>
+
+    function changeVolume() {
+    const bgm = document.getElementById('bgm');
+    const volSlider = document.getElementById('volume-slider');
+    
+    if (bgm && volSlider) {
+        bgm.volume = volSlider.value; // 슬라이더를 움직일 때마다 실시간으로 볼륨 반영
+    }
+}
+    function startQuiz() {
+
+        const bgm = document.getElementById('bgm');
+    const volSlider = document.getElementById('volume-slider');
+
+    if (bgm && volSlider) {
+        bgm.volume = volSlider.value; // 슬라이더 값을 오디오 볼륨에 실시간 대입
+    }
+    // 브라우저가 음악을 확실히 틀도록 호출
+    bgm.play().catch(error => {
+        console.log("오디오 파일 로드 또는 재생에 실패했습니다: ", error);
+    });
+
+        document.getElementById('screen-start').style.display = 'none';
+        document.getElementById('screen-quiz').style.display = 'block';
+    }
+
+    function restartQuiz() {
+        document.getElementById('q1').value = 4;
+        document.getElementById('q2').value = 4;
+        document.getElementById('q3').value = 4;
+        document.getElementById('q4').value = 4;
+        document.getElementById('q5').value = 4;
+        for(let i=1; i<=5; i++) { showLiveValue(i); }
+        
+        document.body.style.backgroundColor = "#fbc531";
+        document.getElementById('main-card').style.borderColor = "#ffa801";
+
+        document.getElementById('screen-result').style.display = 'none';
+        document.getElementById('screen-start').style.display = 'block';
+    }
+
+    function showLiveValue(num) {
+        const val = document.getElementById('q' + num).value;
+        const labels = {
+            1: val <= 4 ? "느긋함" : "빠름",
+            2: val <= 4 ? "부드러움" : "직설적",
+            3: val <= 4 ? "차분함" : "풍부함",
+            4: val <= 4 ? "신중함" : "낙천적",
+            5: val <= 4 ? "독특함" : "상식적"
+        };
+        document.getElementById('v' + num + '-val').innerText = labels[num] + " (" + val + ")";
+    }
+
+    function showResult() {
+         const sfx = document.getElementById('sfx');
+        if (sfx) {
+        sfx.volume = document.getElementById('volume-slider').value; // 볼륨 슬라이더 값과 동기화
+        sfx.currentTime = 0; // 연속 클릭 시에도 처음부터 다시 재생되도록 초기화
+        sfx.play().catch(e => console.log("효과음 재생 실패:", e));
+    }
+
+        const s1 = parseInt(document.getElementById('q1').value);
+        const s2 = parseInt(document.getElementById('q2').value);
+        const s3 = parseInt(document.getElementById('q3').value);
+        const s4 = parseInt(document.getElementById('q4').value);
+        const s5 = parseInt(document.getElementById('q5').value);
+
+        const isFast = s1 > 4.5;
+        const isDirect = s2 > 4.5;
+        const isExpressive = s3 > 4.5;
+        const isOptimistic = s4 > 4.5;
+        const isNormal = s5 > 4.5;
+
+        let group = ""; let type = ""; let desc = "";
+        let bodyBg = ""; let cardBorder = ""; let tagBg = ""; let titleColor = ""; let boxBg = "";
+
+        if (!isFast && !isDirect) {
+            group = "안정파"; 
+tagBg = "#ffbe1a"; 
+titleColor = "#d35400"; 
+boxBg = "#fff5e6"; 
+bodyBg = "#ffeaa7"; 
+cardBorder = "#ffbe1a"; 
+
+if (!isExpressive && !isOptimistic) { 
+    type = "유유자적형"; 
+    desc = "느긋하고 구김살이 없이 자유로운 타입.<br>서두르는 법이 없이 자신의 페이스대로 움직인다.<br>하지만 의외로 걱정이 많은 구석도..." + 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 신중'>신중파-근면성실형</span>" + 
+           "  </div>" + 
+           "</div>"; 
+}
+            else if (isExpressive && !isOptimistic) { 
+                type = "다정다감형"; desc = "남을 배려하는 습관이 몸에 배어 있는 타입. <br>모두 함께 사이좋게 지내는 것이 최고의 목표. <br>타인을 의심하는 법이 없어 주의가 필요하다."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 신중'>신중파-평화주의형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+            else if (!isExpressive && isOptimistic) { type = "외유내강형"; desc = "언제나 미소를 잃지 않는 타입.<br>단지 웃고만 있는 것이 아니라 <br>모두에게 유익한 방향을 의하고 행동하는 착실한 스타일."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 감정'>감정파-재기발랄형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+            else if (isExpressive && isOptimistic) { type = "순진무구형"; desc = "그야말로 산소 같은 사람.<br>좋은 일이 있으면 얼굴에 그대로 드러난다.<br>물론 속상한 일도 마찬가지."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 신중'>신중파-평화주의형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+        } 
+        else if (isFast && isExpressive) {
+            group = "감정파";
+            tagBg = "#ff5e57"; titleColor = "#c23616"; boxBg = "#ffeae6"; bodyBg = "#ff7979"; cardBorder = "#ff5e57";
+            if (!isDirect && isOptimistic && !isNormal) { type = "명랑쾌활형"; desc = "뭐든지 즐기고 싶은 타입.<br>낯선 사람과도 금방 친해진다.<br>힘든 일도 즐겁게 받아들일 수 있는 사람."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 주도'>주도파-칠전팔기형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+            else if (isDirect && isOptimistic && !isNormal) { type = "열정부자형"; desc = "앞뒤 안 가리고 달리는 열혈 청년 타입.<br>재미있는 일이 생기면 주변 사람들까지 끌어들여 함께 즐긴다.<br>다소 막무가내인 면도..."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 주도'>주도파-돌격대장형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+            else if (!isDirect && isOptimistic && isNormal) { type = "재기발랄형"; desc = "만인의 아이돌 타입.<br>항상 활기가 넘치며 의욕에 차 있다.<br>모두의 롤 모델이지만 남모르는 데서는 고생도..."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 안정'>안정파-외유내강형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+            else { type = "용감무쌍형"; desc = "기력이 남아도는 타입.<br>다소 즉흥적이며 매사에 적극적이다.<br>이 사람이 나서면 아무도 막을 수 없다."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 안정'>안정파-외유내강형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+        } 
+        else if (isFast && !isExpressive) {
+            group = "주도파";
+            tagBg = "#54a0ff"; titleColor = "#2f3542"; boxBg = "#e6f0ff"; bodyBg = "#70a1ff"; cardBorder = "#54a0ff";
+            if (isDirect && isOptimistic && !isNormal) { type = "칠전팔기형"; desc = "거침없이 노력하는 타입.<br>목표가 높으면 높을수록 더욱 불타오른다.<br>하지만 살짝 덜렁거리는 면이..."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 감정'>감정파-명랑쾌활형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+            else if (isDirect && !isOptimistic && !isNormal) { type = "돌격대장형"; desc = "스스로에게 엄격한 타입.<br>한 번 꽂힌 일에는 모든 에너지를 다 쏟는다.<br>이상과 현실의 괴리에 고민하는 일도..."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 감정'>감정파-열정부자형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+            else if (isDirect && !isOptimistic && isNormal) { type = "단독행동형"; desc = "혼자 행동하는 편을 선호하는 한 마리 늑대 타입.<br>떠들썩한 자리나 화제의 중심에 서는 일은 없지만 <br>내면에 품고 있는 힘은 놀랄 만큼 강하다."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 신중'>신중파-심사숙고형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+            else { type = "유아독존형"; desc = "누가 뭐라든 나의 길을 가는 스타일.<br>타인의 시선을 신경 쓰는 법이 없으며<br>어떤 일이든 신속하게 해치우는 유능한 타입."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 주도'>주도파-돌격대장형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+        } 
+        else {
+            group = "신중파";
+            tagBg = "#1dd1a1"; titleColor = "#006266"; boxBg = "#e6f9f5"; bodyBg = "#10ac84"; cardBorder = "#1dd1a1";
+            if (!isDirect && isExpressive && isNormal) { type = "근면성실형"; desc = "매사에 성실하고 진지한 타입.<br>얌전한 편이지만 할 말은 한다. <br>좀처럼 규칙을 깨는 일이 없는 모범생."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 주도'>주도파-칠전팔기형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+            else if (!isDirect && !isExpressive && isNormal) { type = "심사숙고형"; desc = "감정을 거의 드러내지 않는 타입.<br>매사를 차분하고 깊게 생각하는 장점이<br> 있지만답답한 점이 옥에 티."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 주도'>주도파-유아독존형</span>" + 
+           "    <span class='match-item 신중'>신중파-평화주의형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+            else if (!isDirect && isExpressive && !isNormal) { type = "평화주의형"; desc = "참을성이 강한 타입.<br>자신보다 타인을 먼저 생각하며 싸움은 피한다.<br>하지만 가끔은 너무 참다가 폭발해 버리기도..."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" +  
+           "    <span class='match-item 신중'>신중파-과묵침착형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+            else { type = "과묵침착형"; desc = "극도로 조심스러운 타입.<br>생각하는 것을 좀처럼 얼굴에 드러내지 않으며<br>입 밖으로 내는 일도 거의 없지만 주관은 뚜렷하다."+ 
+           "<div class='match-container'>" + 
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" + 
+           "  <div class='match-list'>" + 
+           "    <span class='match-item 신중'>신중파-심사숙고형</span>" + 
+           "  </div>" + 
+           "</div>"; }
+        }
+
+        document.body.style.backgroundColor = bodyBg;
+        document.getElementById('main-card').style.borderColor = cardBorder;
+        
+        const resBox = document.getElementById('result-box');
+        resBox.style.backgroundColor = boxBg;
+        resBox.style.borderColor = tagBg;
+
+        const tagObj = document.getElementById('res-group');
+        tagObj.innerText = group;
+        tagObj.style.backgroundColor = tagBg;
+        
+        const titleObj = document.getElementById('res-type');
+        titleObj.innerText = type;
+        titleObj.style.color = titleColor;
+        
+        document.getElementById('res-desc').innerHTML = desc;
+
+        document.getElementById('screen-quiz').style.display = 'none';
+        document.getElementById('screen-result').style.display = 'block';
+    }
+</script>
+</body>
+</html>
