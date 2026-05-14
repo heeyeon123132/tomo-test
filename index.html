@@ -404,6 +404,20 @@ cardBorder = "#ffbe1a";
            "  </div>" + 
            "</div>"; }
         } 
+
+        else {
+    // 💡 질문하신 1, 8, 4, 4, 4 조합은 행동이 느린데 말투가 직설적이라 1~4번을 다 통과하고 이리로 옵니다.
+    // 친구모아 공식 가이드북 연산 기준, 이 영역의 복합 성향은 [주도파]나 [신중파]로 처리됩니다.
+    // 여기서는 가장 무난한 '신중파 - 과묵침착형'으로 임시 지정해 주면 화면이 멈추지 않습니다!
+    group = "신중파";
+    tagBg = "#1dd1a1"; titleColor = "#006266"; boxBg = "#e6f9f5"; bodyBg = "#10ac84"; cardBorder = "#1dd1a1";
+    type = "과묵침착형";
+    desc = "극도로 조심스러운 타입.<br>생각하는 것을 좀처럼 얼굴에 드러내지 않는 과묵한 성향입니다." +
+           "<div class='match-container'>" +
+           "  <div class='match-title'>가장 잘 맞는 유형</div>" +
+           "  <div class='match-list'><span class='match-item 신중'>신중파-심사숙고형</span></div>" +
+           "</div>";
+}
         
         document.body.style.backgroundColor = bodyBg;
         document.getElementById('main-card').style.borderColor = cardBorder;
